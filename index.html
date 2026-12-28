@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Van Ei tot Kip — Level 1 t/m 5</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="music.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Het spelvlak gebruikt dezelfde afmetingen als het Photoshop-ontwerp. -->
+  <main id="spel" tabindex="-1" aria-label="Van Ei tot Kip — Startscherm">
+    <!-- De achtergrond en het raster blijven twee aparte afbeeldingen. -->
+    <img id="achtergrond" class="spel-afbeelding" src="assets/level01/01_achtergrond.png"
+      alt="Brandende pan op een kookplaat. Level 1 van 5." draggable="false">
+    <img id="raster" class="spel-afbeelding" src="assets/level01/01_raster.png"
+      alt="Puzzelraster met negen vakjes" draggable="false">
+
+    <!-- De voorwerpen blijven aparte PNG's, zodat JavaScript ze kan verplaatsen. -->
+    <img id="keukenhanddoek" class="spel-afbeelding voorwerp" src="assets/level01/01_keukenhanddoek.png"
+      alt="Keukenhanddoek" draggable="false">
+    <img id="glas-water" class="spel-afbeelding voorwerp" src="assets/level01/01_glas_water.png"
+      alt="Glas water" draggable="false">
+    <img id="deksel" class="spel-afbeelding voorwerp" src="assets/level01/01_deksel.png"
+      alt="Deksel" draggable="false">
+    <img id="kroonkurk" class="spel-afbeelding voorwerp" src="assets/level01/01_kroonkurk.png"
+      alt="Kroonkurk" draggable="false">
+    <!-- Level 2: vooraf geladen originele PNG's, zichtbaar na de zwarte overgang. -->
+    <img id="achtergrond-2" class="spel-afbeelding" src="assets/level02/02_achtergrond.png"
+      alt="Wasmachine. Level 2 van 5." draggable="false" hidden>
+    <img id="raster-2" class="spel-afbeelding" src="assets/level02/02_raster.png"
+      alt="Onregelmatig puzzelraster met twaalf vakjes" draggable="false" hidden>
+    <img id="chauffage" class="spel-afbeelding voorwerp" src="assets/level02/02_chauffage.png"
+      alt="Chauffage" draggable="false" hidden>
+    <img id="strijkijzer" class="spel-afbeelding voorwerp" src="assets/level02/02_strijkijzer.png"
+      alt="Strijkijzer" draggable="false" hidden>
+    <img id="wasmiddel" class="spel-afbeelding voorwerp" src="assets/level02/02_wasmiddel.png"
+      alt="Wasmiddel" draggable="false" hidden>
+    <img id="waslabel" class="spel-afbeelding voorwerp" src="assets/level02/02_waslabel.png"
+      alt="Waslabel" draggable="false" hidden>
+
+    <!-- Level 3: eigen raster, achtergrond en vier originele voorwerpen. -->
+    <img id="achtergrond-3" class="spel-afbeelding" src="assets/level03/03_achtergrond.png"
+      alt="Lekkende pompbak. Level 3 van 5." draggable="false" hidden>
+    <img id="raster-3" class="spel-afbeelding" src="assets/level03/03_raster.png"
+      alt="Onregelmatig puzzelraster met twaalf vakjes" draggable="false" hidden>
+    <img id="moersleutel" class="spel-afbeelding voorwerp" src="assets/level03/03_moersleutel.png"
+      alt="Moersleutel" draggable="false" hidden>
+    <img id="emmer" class="spel-afbeelding voorwerp" src="assets/level03/03_emmer.png"
+      alt="Emmer" draggable="false" hidden>
+    <img id="dweil" class="spel-afbeelding voorwerp" src="assets/level03/03_dweil.png"
+      alt="Dweil" draggable="false" hidden>
+    <img id="plakband" class="spel-afbeelding voorwerp" src="assets/level03/03_plakband.png"
+      alt="Plakband" draggable="false" hidden>
+
+
+    <!-- Level 4: Huurcontract -->
+    <img id="achtergrond-4" class="spel-afbeelding" src="assets/level04/04_achtergrond.png" alt="Huurcontract. Level 4 van 5." draggable="false"  hidden>
+    <img id="raster-4" class="spel-afbeelding" src="assets/level04/04_raster.png" alt="Onregelmatig raster met 20 vakjes" draggable="false"  hidden>
+    <img id="huurcontract" class="spel-afbeelding voorwerp" src="assets/level04/04_huurcontract.png" alt="Huurcontract" draggable="false"  hidden>
+    <img id="balpen" class="spel-afbeelding voorwerp" src="assets/level04/04_balpen.png" alt="Balpen" draggable="false"  hidden>
+    <img id="sleutel" class="spel-afbeelding voorwerp" src="assets/level04/04_sleutel.png" alt="Sleutel" draggable="false"  hidden>
+    <img id="bankkaart-4" class="spel-afbeelding voorwerp" src="assets/level04/04_bankkaart.png" alt="Bankkaart" draggable="false"  hidden>
+
+    <!-- Level 5: Budget -->
+    <img id="achtergrond-5" class="spel-afbeelding" src="assets/level05/05_achtergrond.png" alt="Budget. Level 5 van 5." draggable="false"  hidden>
+    <img id="raster-5" class="spel-afbeelding" src="assets/level05/05_raster.png" alt="Onregelmatig raster met 15 vakjes" draggable="false"  hidden>
+    <img id="budgetplanner" class="spel-afbeelding voorwerp" src="assets/level05/05_budgetplanner.png" alt="Budgetplanner" draggable="false"  hidden>
+    <img id="bankkaart-5" class="spel-afbeelding voorwerp" src="assets/level05/05_bankkaart.png" alt="Bankkaart" draggable="false"  hidden>
+    <img id="winkelmand" class="spel-afbeelding voorwerp" src="assets/level05/05_winkelmand.png" alt="Winkelmand" draggable="false"  hidden>
+    <img id="spaarpot" class="spel-afbeelding voorwerp" src="assets/level05/05_spaarpot.png" alt="Spaarpot" draggable="false"  hidden>
+
+    <!-- Tijdelijke gekleurde feedback wordt via CSS en JavaScript getekend. -->
+    <div id="raster-feedback" aria-hidden="true"></div>
+
+    <!-- Het originele resultaat wordt op voorhand geladen, maar blijft onzichtbaar. -->
+    <img id="resultaat" class="spel-afbeelding" src="assets/level01/01_resultaat.png"
+      alt="De pan is afgedekt met het deksel; de vlammen zijn verdwenen."
+      aria-hidden="true" loading="eager" draggable="false">
+
+    <img id="resultaat-2" class="spel-afbeelding" src="assets/level02/02_resultaat.png"
+      alt="De wasmachine draait met de deur gesloten." aria-hidden="true" loading="eager" draggable="false" hidden>
+
+    <img id="resultaat-3" class="spel-afbeelding" src="assets/level03/03_resultaat.png"
+      alt="Het lek wordt aangepakt met een moersleutel en een emmer." aria-hidden="true" loading="eager" draggable="false" hidden>
+
+    <img id="resultaat-4" class="spel-afbeelding" src="assets/level04/04_resultaat.png" alt="Opgeloste situatie: Huurcontract." draggable="false" aria-hidden="true" loading="eager" hidden>
+    <img id="resultaat-5" class="spel-afbeelding" src="assets/level05/05_resultaat.png" alt="Opgeloste situatie: Budget." draggable="false" aria-hidden="true" loading="eager" hidden>
+
+    <!-- De transformatie gebruikt de eigen 1469 × 826 compositie van de referentie. -->
+    <section id="transformatie" aria-label="Het ei verandert in een kuiken" hidden>
+      <div id="transformatie-vlak">
+        <img id="transformatie-voor" class="spel-afbeelding" src="assets/transformatie/Transformatie_achtergrond_voor.png" alt="" draggable="false" hidden>
+        <img id="transformatie-lijnen" class="spel-afbeelding" src="assets/transformatie/Transformatie_lijnen.png" alt="" draggable="false" hidden>
+        <img id="transformatie-ei" class="spel-afbeelding" src="assets/transformatie/Transformatie_ei_.png" alt="Ei" draggable="false" hidden>
+        <img id="transformatie-na" class="spel-afbeelding" src="assets/transformatie/Transformatie_achtergrond%20na.png" alt="Piep! Klaar voor meer?" draggable="false" hidden>
+        <img id="transformatie-kuiken" class="spel-afbeelding" src="assets/transformatie/Transformatie_kuiken-gesloten.webp" alt="Kuiken met gesloten bek" draggable="false" hidden>
+        <button id="transformatie-volgende" type="button" aria-label="Naar de uitleg van level 3" hidden disabled></button>
+      </div>
+    </section>
+
+    <!-- Stap 5: de vier originele Photoshop-schermen vormen samen het gesprek. -->
+    <section id="uitleg" aria-label="Gesprek met het ei" hidden>
+      <img id="uitleg-01" class="spel-afbeelding uitleg-scherm" src="assets/level01/01_uitleg_01.png"
+        alt="Het ei begint het gesprek en toont de vier voorwerpen met hun uitleg." loading="eager" draggable="false" hidden>
+      <img id="uitleg-02" class="spel-afbeelding uitleg-scherm" src="assets/level01/01_uitleg_02.png"
+        alt="Het ei legt uit waarom een passend deksel helpt." loading="eager" draggable="false" hidden>
+      <img id="uitleg-03" class="spel-afbeelding uitleg-scherm" src="assets/level01/01_uitleg_03.png"
+        alt="Het ei vertelt een weetje over zelfstandig wonen." loading="eager" draggable="false" hidden>
+      <img id="uitleg-04" class="spel-afbeelding uitleg-scherm" src="assets/level01/01_uitleg_04.png"
+        alt="Het ei nodigt je uit voor de volgende uitdaging." loading="eager" draggable="false" hidden>
+
+      <img id="uitleg-2-01" class="spel-afbeelding uitleg-scherm" src="assets/level02/02_uitleg_01.png"
+        alt="Het ei legt uit waarom je het waslabel controleert." loading="eager" draggable="false" hidden>
+      <img id="uitleg-2-02" class="spel-afbeelding uitleg-scherm" src="assets/level02/02_uitleg_02.png"
+        alt="Het ei vertelt een weetje over zelfstandig wonen." loading="eager" draggable="false" hidden>
+
+      <img id="uitleg-3-01" class="spel-afbeelding uitleg-scherm" src="assets/level03/03_uitleg_01.png"
+        alt="Het kuiken legt de juiste aanpak van het waterlek uit." loading="eager" draggable="false" hidden>
+      <img id="uitleg-3-02" class="spel-afbeelding uitleg-scherm" src="assets/level03/03_uitleg_02.png"
+        alt="Het kuiken geeft advies voor het herstellen van het lek." loading="eager" draggable="false" hidden>
+      <img id="uitleg-3-03" class="spel-afbeelding uitleg-scherm" src="assets/level03/03_uitleg_03.png"
+        alt="Het kuiken vertelt een weetje over zelfstandig wonen." loading="eager" draggable="false" hidden>
+
+      <img id="uitleg-4-01" class="spel-afbeelding uitleg-scherm" src="assets/level04/04_uitleg_01.png" alt="Kuiken: Huurcontract, uitleg 1 van 3." draggable="false" loading="eager" hidden>
+      <img id="uitleg-4-02" class="spel-afbeelding uitleg-scherm" src="assets/level04/04_uitleg_02.png" alt="Kuiken: Huurcontract, uitleg 2 van 3." draggable="false" loading="eager" hidden>
+      <img id="uitleg-4-03" class="spel-afbeelding uitleg-scherm" src="assets/level04/04_uitleg_03.png" alt="Kuiken: Huurcontract, uitleg 3 van 3." draggable="false" loading="eager" hidden>
+      <img id="uitleg-5-01" class="spel-afbeelding uitleg-scherm" src="assets/level05/05_uitleg_01.png" alt="Kuiken: Budget, uitleg 1 van 3." draggable="false" loading="eager" hidden>
+      <img id="uitleg-5-02" class="spel-afbeelding uitleg-scherm" src="assets/level05/05_uitleg_02.png" alt="Kuiken: Budget, uitleg 2 van 3." draggable="false" loading="eager" hidden>
+      <img id="uitleg-5-03" class="spel-afbeelding uitleg-scherm" src="assets/level05/05_uitleg_03.png" alt="Kuiken: Budget, uitleg 3 van 3." draggable="false" loading="eager" hidden>
+
+      <!-- Onzichtbare klikzones: tekstwolk én het reeds getekende zwarte pijltje. -->
+      <div id="uitleg-wolkje" aria-hidden="true"></div>
+      <button type="button" id="uitleg-volgende" aria-label="Volgend uitlegscherm" disabled></button>
+    </section>
+
+    <!-- Eigen startontwerp, met transparante buttons boven de gedrukte knoppen. -->
+    <section id="startscherm" class="menu-scherm" aria-label="Startscherm">
+      <div class="menu-vlak">
+        <img class="menu-beeld" src="assets/menu/startscherm.png" alt="Van Ei tot Kip. Start, Credits." draggable="false">
+        <button id="menu-start" class="menu-zone" type="button" aria-label="START — begin het spel"></button>
+        <button id="menu-credits" class="menu-zone" type="button" aria-label="CREDITS — open de credits"></button>
+      </div>
+    </section>
+    <!-- Eigen ontworpen eindscherm, bereikbaar na level 5. -->
+    <section id="eindscherm" class="menu-scherm" aria-label="Alle vijf levels voltooid" hidden>
+      <div class="menu-vlak">
+        <img class="menu-beeld" src="assets/menu/eindscherm.png" alt="Van Ei tot Kip. Tok tok! Je bent klaar om op eigen benen te staan. Retry, Credits." draggable="false">
+        <button id="menu-retry" class="menu-zone" type="button" aria-label="RETRY — terug naar het startscherm"></button>
+        <button id="eind-credits" class="menu-zone" type="button" aria-label="CREDITS — open de credits"></button>
+      </div>
+    </section>
+    <!-- Zelfde modale credits boven start- of eindscherm. Geen PDF-plugin nodig. -->
+    <section id="credits-overlay" role="dialog" aria-modal="true" aria-label="Credits" hidden>
+      <div id="credits-paneel">
+          <section id="credits-pagina-1" class="credits-pagina" aria-label="Credits pagina 1 van 6" hidden>
+            <img class="credits-beeld" src="assets/menu/credits/credits-01.png" alt="Credits pagina 1 van 6" draggable="false">
+            <a class="credits-link" href="https://www.magnific.com/free-photo/closeup-cooked-fried-egg-pan_2766081.htm#fromView=search&amp;page=3&amp;position=37&amp;uuid=0daef608-d88d-4a96-9ace-05c9c3008664&amp;track=ais_hybrid&amp;query=pan" target="_blank" rel="noopener noreferrer" aria-label="https://www.magnific.com/free-photo/closeup-cooked-fried-egg-pan_2766081.htm#fromView=search&amp;page=3&amp;position=37&amp;uuid=0daef608-d88d-4a96-9ace-05c9c3008664&amp;track=ais_hybrid&amp;query=pan" style="left: 19.949435%; top: 32.623346%; width: 60.897979%; height: 2.795640%;"></a>
+            <a class="credits-link" href="https://www.magnific.com/nl/vrije-vector/schaal-van-roestvrij-staal-met-deksel-op-witte-achtergrond_427761102.htm#fromView=image_search_similar&amp;page=1&amp;position=3&amp;uuid=bcc38d9a-a111-48f4-a5af-512967820c74&amp;query=Pot+deksel" target="_blank" rel="noopener noreferrer" aria-label="https://www.magnific.com/nl/vrije-vector/schaal-van-roestvrij-staal-met-deksel-op-witte-achtergrond_427761102.htm#fromView=image_search_similar&amp;page=1&amp;position=3&amp;uuid=bcc38d9a-a111-48f4-a5af-512967820c74&amp;query=Pot+deksel" style="left: 19.949435%; top: 40.278126%; width: 62.756467%; height: 2.096726%;"></a>
+            <a class="credits-link" href="https://www.magnific.com/nl/vrije-vector/schaal-van-roestvrij-staal-met-deksel-op-witte-achtergrond_427761102.htm#fromView=image_search_similar&amp;page=1&amp;position=3&amp;uuid=bcc38d9a-a111-48f4-a5af-512967820c74&amp;query=Pot+deksel" target="_blank" rel="noopener noreferrer" aria-label="https://www.magnific.com/nl/vrije-vector/schaal-van-roestvrij-staal-met-deksel-op-witte-achtergrond_427761102.htm#fromView=image_search_similar&amp;page=1&amp;position=3&amp;uuid=bcc38d9a-a111-48f4-a5af-512967820c74&amp;query=Pot+deksel" style="left: 19.949435%; top: 42.500570%; width: 26.906947%; height: 2.795526%;"></a>
+            <a class="credits-link" href="https://www.magnific.com/nl/vrije-vector/realistisch-leeg-glas-en-kop-met-blauw-water-op-transparante-achtergrond_2890860.htm#fromView=search&amp;page=1&amp;position=5&amp;uuid=da4d342a-c941-402f-82d3-5e889761bfd4&amp;track=ais_hybrid&amp;query=glas+water" target="_blank" rel="noopener noreferrer" aria-label="https://www.magnific.com/nl/vrije-vector/realistisch-leeg-glas-en-kop-met-blauw-water-op-transparante-achtergrond_2890860.htm#fromView=search&amp;page=1&amp;position=5&amp;uuid=da4d342a-c941-402f-82d3-5e889761bfd4&amp;track=ais_hybrid&amp;query=glas+water" style="left: 19.949435%; top: 50.155066%; width: 59.017029%; height: 2.096730%;"></a>
+            <a class="credits-link" href="https://www.magnific.com/nl/vrije-vector/realistisch-leeg-glas-en-kop-met-blauw-water-op-transparante-achtergrond_2890860.htm#fromView=search&amp;page=1&amp;position=5&amp;uuid=da4d342a-c941-402f-82d3-5e889761bfd4&amp;track=ais_hybrid&amp;query=glas+water" target="_blank" rel="noopener noreferrer" aria-label="https://www.magnific.com/nl/vrije-vector/realistisch-leeg-glas-en-kop-met-blauw-water-op-transparante-achtergrond_2890860.htm#fromView=search&amp;page=1&amp;position=5&amp;uuid=da4d342a-c941-402f-82d3-5e889761bfd4&amp;track=ais_hybrid&amp;query=glas+water" style="left: 19.949435%; top: 52.924122%; width: 41.782804%; height: 2.096730%;"></a>
+            <a class="credits-link" href="https://www.magnific.com/nl/psd-gratis/tafelkleed-geisoleerd-met-uitknippad_7835945.htm#fromView=search&amp;page=1&amp;position=3&amp;uuid=20ce7631-6a9e-469c-b5d9-60ba584766c6&amp;track=ais_hybrid&amp;query=keuken+handdoek" target="_blank" rel="noopener noreferrer" aria-label="https://www.magnific.com/nl/psd-gratis/tafelkleed-geisoleerd-met-uitknippad_7835945.htm#fromView=search&amp;page=1&amp;position=3&amp;uuid=20ce7631-6a9e-469c-b5d9-60ba584766c6&amp;track=ais_hybrid&amp;query=keuken+handdoek" style="left: 19.949435%; top: 60.032066%; width: 58.584077%; height: 2.096730%;"></a>
+            <a class="credits-link" href="https://www.magnific.com/nl/psd-gratis/tafelkleed-geisoleerd-met-uitknippad_7835945.htm#fromView=search&amp;page=1&amp;position=3&amp;uuid=20ce7631-6a9e-469c-b5d9-60ba584766c6&amp;track=ais_hybrid&amp;query=keuken+handdoek" target="_blank" rel="noopener noreferrer" aria-label="https://www.magnific.com/nl/psd-gratis/tafelkleed-geisoleerd-met-uitknippad_7835945.htm#fromView=search&amp;page=1&amp;position=3&amp;uuid=20ce7631-6a9e-469c-b5d9-60ba584766c6&amp;track=ais_hybrid&amp;query=keuken+handdoek" style="left: 19.949435%; top: 62.254510%; width: 10.855804%; height: 2.795640%;"></a>
+            <a class="credits-link" href="https://www.magnific.com/nl/psd-gratis/realistische-vurige-vlam-met-dynamische-vlammen-op-transparante-achtergrond_426589939.htm#fromView=detail&amp;position=6&amp;uuid=884ecc24-9bb7-463a-bd53-77ee4791a8a0&amp;track=ais_hybrid&amp;from_element=cross_selling__psd" target="_blank" rel="noopener noreferrer" aria-label="https://www.magnific.com/nl/psd-gratis/realistische-vurige-vlam-met-dynamische-vlammen-op-transparante-achtergrond_426589939.htm#fromView=detail&amp;position=6&amp;uuid=884ecc24-9bb7-463a-bd53-77ee4791a8a0&amp;track=ais_hybrid&amp;from_element=cross_selling__psd" style="left: 19.949435%; top: 74.248006%; width: 59.541386%; height: 2.096726%;"></a>
+            <a class="credits-link" href="https://www.magnific.com/nl/psd-gratis/realistische-vurige-vlam-met-dynamische-vlammen-op-transparante-achtergrond_426589939.htm#fromView=detail&amp;position=6&amp;uuid=884ecc24-9bb7-463a-bd53-77ee4791a8a0&amp;track=ais_hybrid&amp;from_element=cross_selling__psd" target="_blank" rel="noopener noreferrer" aria-label="https://www.magnific.com/nl/psd-gratis/realistische-vurige-vlam-met-dynamische-vlammen-op-transparante-achtergrond_426589939.htm#fromView=detail&amp;position=6&amp;uuid=884ecc24-9bb7-463a-bd53-77ee4791a8a0&amp;track=ais_hybrid&amp;from_element=cross_selling__psd" style="left: 19.949435%; top: 76.470450%; width: 47.280782%; height: 2.795640%;"></a>
+          </section>
+          <section id="credits-pagina-2" class="credits-pagina" aria-label="Credits pagina 2 van 6" hidden>
+            <img class="credits-beeld" src="assets/menu/credits/credits-02.png" alt="Credits pagina 2 van 6" draggable="false">
+            <a class="credits-link" href="https://www.magnific.com/free-photo/top-view-eco-friendly-cleaning-products_12059776.htm#fromView=search&amp;page=1&amp;position=16&amp;uuid=b1fe87a1-6d2b-457d-9bc0-274da8ba0182&amp;track=ais_hybrid&amp;query=Washing+product" target="_blank" rel="noopener noreferrer" aria-label="https://www.magnific.com/free-photo/top-view-eco-friendly-cleaning-products_12059776.htm#fromView=search&amp;page=1&amp;position=16&amp;uuid=b1fe87a1-6d2b-457d-9bc0-274da8ba0182&amp;track=ais_hybrid&amp;query=Washing+product" style="left: 19.949435%; top: 48.955845%; width: 58.858281%; height: 2.096730%;"></a>
+            <a class="credits-link" href="https://www.magnific.com/free-photo/top-view-eco-friendly-cleaning-products_12059776.htm#fromView=search&amp;page=1&amp;position=16&amp;uuid=b1fe87a1-6d2b-457d-9bc0-274da8ba0182&amp;track=ais_hybrid&amp;query=Washing+product" target="_blank" rel="noopener noreferrer" aria-label="https://www.magnific.com/free-photo/top-view-eco-friendly-cleaning-products_12059776.htm#fromView=search&amp;page=1&amp;position=16&amp;uuid=b1fe87a1-6d2b-457d-9bc0-274da8ba0182&amp;track=ais_hybrid&amp;query=Washing+product" style="left: 19.949435%; top: 51.178289%; width: 12.343882%; height: 2.795636%;"></a>
+            <a class="credits-link" href="https://www.magnific.com/free-photo/new-iron-isolated-white-background_21064720.htm#fromView=search&amp;page=1&amp;position=7&amp;uuid=4eb16aa3-9d99-4b90-b651-b9bc36b9dcca&amp;track=ais_hybrid&amp;query=Strijkijzer" target="_blank" rel="noopener noreferrer" aria-label="https://www.magnific.com/free-photo/new-iron-isolated-white-background_21064720.htm#fromView=search&amp;page=1&amp;position=7&amp;uuid=4eb16aa3-9d99-4b90-b651-b9bc36b9dcca&amp;track=ais_hybrid&amp;query=Strijkijzer" style="left: 19.949435%; top: 58.832900%; width: 52.590080%; height: 2.096671%;"></a>
+            <a class="credits-link" href="https://www.magnific.com/free-photo/new-iron-isolated-white-background_21064720.htm#fromView=search&amp;page=1&amp;position=7&amp;uuid=4eb16aa3-9d99-4b90-b651-b9bc36b9dcca&amp;track=ais_hybrid&amp;query=Strijkijzer" target="_blank" rel="noopener noreferrer" aria-label="https://www.magnific.com/free-photo/new-iron-isolated-white-background_21064720.htm#fromView=search&amp;page=1&amp;position=7&amp;uuid=4eb16aa3-9d99-4b90-b651-b9bc36b9dcca&amp;track=ais_hybrid&amp;query=Strijkijzer" style="left: 19.949435%; top: 61.055344%; width: 14.636878%; height: 2.795581%;"></a>
+            <a class="credits-link" href="https://www.magnific.com/free-photo/full-shot-smiley-woman-holding-tablet_25999000.htm#fromView=search&amp;page=3&amp;position=23&amp;uuid=41b1c4b1-dd21-464a-9914-e9a4d86c8182&amp;track=ais_hybrid&amp;query=radiator" target="_blank" rel="noopener noreferrer" aria-label="https://www.magnific.com/free-photo/full-shot-smiley-woman-holding-tablet_25999000.htm#fromView=search&amp;page=3&amp;position=23&amp;uuid=41b1c4b1-dd21-464a-9914-e9a4d86c8182&amp;track=ais_hybrid&amp;query=radiator" style="left: 19.949435%; top: 68.709896%; width: 58.078969%; height: 2.096730%;"></a>
+            <a class="credits-link" href="https://www.magnific.com/free-photo/full-shot-smiley-woman-holding-tablet_25999000.htm#fromView=search&amp;page=3&amp;position=23&amp;uuid=41b1c4b1-dd21-464a-9914-e9a4d86c8182&amp;track=ais_hybrid&amp;query=radiator" target="_blank" rel="noopener noreferrer" aria-label="https://www.magnific.com/free-photo/full-shot-smiley-woman-holding-tablet_25999000.htm#fromView=search&amp;page=3&amp;position=23&amp;uuid=41b1c4b1-dd21-464a-9914-e9a4d86c8182&amp;track=ais_hybrid&amp;query=radiator" style="left: 19.949435%; top: 71.478951%; width: 14.040366%; height: 2.096726%;"></a>
+          </section>
+          <section id="credits-pagina-3" class="credits-pagina" aria-label="Credits pagina 3 van 6" hidden>
+            <img class="credits-beeld" src="assets/menu/credits/credits-03.png" alt="Credits pagina 3 van 6" draggable="false">
+            <a class="credits-link" href="https://www.magnific.com/free-photo/masking-duct-tape_21018514.htm#fromView=search&amp;page=1&amp;position=1&amp;uuid=297d8a31-1179-4ce3-9884-18d8f945620a&amp;track=ais_hybrid&amp;query=scotch" target="_blank" rel="noopener noreferrer" aria-label="https://www.magnific.com/free-photo/masking-duct-tape_21018514.htm#fromView=search&amp;page=1&amp;position=1&amp;uuid=297d8a31-1179-4ce3-9884-18d8f945620a&amp;track=ais_hybrid&amp;query=scotch" style="left: 19.949435%; top: 45.640179%; width: 55.425125%; height: 2.795636%;"></a>
+            <a class="credits-link" href="https://www.magnific.com/free-vector/wrench-illustration-realistic-3d-metallic-mechanic-tool_3264764.htm#fromView=search&amp;page=1&amp;position=1&amp;uuid=b2da491e-8791-4a9f-bf0c-77fc1edb8bfe&amp;track=ais_hybrid&amp;query=wrench" target="_blank" rel="noopener noreferrer" aria-label="https://www.magnific.com/free-vector/wrench-illustration-realistic-3d-metallic-mechanic-tool_3264764.htm#fromView=search&amp;page=1&amp;position=1&amp;uuid=b2da491e-8791-4a9f-bf0c-77fc1edb8bfe&amp;track=ais_hybrid&amp;query=wrench" style="left: 19.949435%; top: 53.294790%; width: 60.623775%; height: 2.096671%;"></a>
+            <a class="credits-link" href="https://www.magnific.com/free-vector/wrench-illustration-realistic-3d-metallic-mechanic-tool_3264764.htm#fromView=search&amp;page=1&amp;position=1&amp;uuid=b2da491e-8791-4a9f-bf0c-77fc1edb8bfe&amp;track=ais_hybrid&amp;query=wrench" target="_blank" rel="noopener noreferrer" aria-label="https://www.magnific.com/free-vector/wrench-illustration-realistic-3d-metallic-mechanic-tool_3264764.htm#fromView=search&amp;page=1&amp;position=1&amp;uuid=b2da491e-8791-4a9f-bf0c-77fc1edb8bfe&amp;track=ais_hybrid&amp;query=wrench" style="left: 19.949435%; top: 56.063845%; width: 24.695623%; height: 2.096671%;"></a>
+          </section>
+          <section id="credits-pagina-4" class="credits-pagina" aria-label="Credits pagina 4 van 6" hidden>
+            <img class="credits-beeld" src="assets/menu/credits/credits-04.png" alt="Credits pagina 4 van 6" draggable="false">
+            <a class="credits-link" href="https://www.magnific.com/free-photo/business-people-signing-contract_6766145.htm#fromView=search&amp;page=1&amp;position=11&amp;uuid=f66f7f70-96c8-40b8-a47b-8b063c139e04&amp;track=ais_hybrid&amp;query=contract" target="_blank" rel="noopener noreferrer" aria-label="https://www.magnific.com/free-photo/business-people-signing-contract_6766145.htm#fromView=search&amp;page=1&amp;position=11&amp;uuid=f66f7f70-96c8-40b8-a47b-8b063c139e04&amp;track=ais_hybrid&amp;query=contract" style="left: 19.949435%; top: 37.509071%; width: 52.824189%; height: 2.096726%;"></a>
+            <a class="credits-link" href="https://www.magnific.com/free-photo/business-people-signing-contract_6766145.htm#fromView=search&amp;page=1&amp;position=11&amp;uuid=f66f7f70-96c8-40b8-a47b-8b063c139e04&amp;track=ais_hybrid&amp;query=contract" target="_blank" rel="noopener noreferrer" aria-label="https://www.magnific.com/free-photo/business-people-signing-contract_6766145.htm#fromView=search&amp;page=1&amp;position=11&amp;uuid=f66f7f70-96c8-40b8-a47b-8b063c139e04&amp;track=ais_hybrid&amp;query=contract" style="left: 19.949435%; top: 40.278126%; width: 14.811665%; height: 2.096726%;"></a>
+          </section>
+          <section id="credits-pagina-5" class="credits-pagina" aria-label="Credits pagina 5 van 6" hidden>
+            <img class="credits-beeld" src="assets/menu/credits/credits-05.png" alt="Credits pagina 5 van 6" draggable="false">
+          </section>
+          <section id="credits-pagina-6" class="credits-pagina" aria-label="Credits pagina 6 van 6" hidden>
+            <img class="credits-beeld" src="assets/menu/credits/credits-06.png" alt="Credits pagina 6 van 6" draggable="false">
+            <a class="credits-link" href="https://fonts.adobe.com/fonts/video" target="_blank" rel="noopener noreferrer" aria-label="https://fonts.adobe.com/fonts/video" style="left: 19.949435%; top: 55.418430%; width: 28.462371%; height: 2.096730%;"></a>
+            <a class="credits-link" href="https://www.youtube.com/watch?v=TvO2Evv6kdo&amp;t=269s" target="_blank" rel="noopener noreferrer" aria-label="https://www.youtube.com/watch?v=TvO2Evv6kdo&amp;t=269s" style="left: 19.949435%; top: 67.888542%; width: 43.259657%; height: 2.795636%;"></a>
+            <a class="credits-link" href="https://www.youtube.com/watch?v=JEpZK459fHY" target="_blank" rel="noopener noreferrer" aria-label="https://www.youtube.com/watch?v=JEpZK459fHY" style="left: 19.949435%; top: 78.312208%; width: 36.778181%; height: 2.096726%;"></a>
+            <a class="credits-link" href="https://www.youtube.com/watch?v=UeVkxgw1THE" target="_blank" rel="noopener noreferrer" aria-label="https://www.youtube.com/watch?v=UeVkxgw1THE" style="left: 19.949435%; top: 88.189204%; width: 36.861568%; height: 2.096726%;"></a>
+            <a class="credits-link" href="https://www.youtube.com/watch?v=TvO2Evv6kdo&amp;t=269s" target="_blank" rel="noopener noreferrer" aria-label="Beautiful Dreams — YouTube" style="left: 19.949435%; top: 65.119487%; width: 18.256745%; height: 2.795636%;"></a>
+            <a class="credits-link" href="https://www.youtube.com/watch?v=JEpZK459fHY" target="_blank" rel="noopener noreferrer" aria-label="Lost, Then Found! [Extended] — YouTube" style="left: 19.949435%; top: 72.227486%; width: 29.600983%; height: 2.795640%;"></a>
+            <a class="credits-link" href="https://www.youtube.com/watch?v=UeVkxgw1THE" target="_blank" rel="noopener noreferrer" aria-label="Good For Health, Bad For Imagination [Extended] — YouTube" style="left: 19.949435%; top: 82.104482%; width: 50.797321%; height: 2.795640%;"></a>
+          </section>
+        <button id="credits-sluiten" class="menu-zone" type="button" aria-label="Credits sluiten" style="left: 77.504047%; top: 5.815016%; width: 15.500809%; height: 11.353126%;"></button>
+        <button id="credits-volgende" class="menu-zone" type="button" aria-label="Volgende creditspagina" style="left: 80.176600%; top: 83.625468%; width: 11.491979%; height: 8.030260%;"></button>
+      </div>
+    </section>
+    <!-- Een zwarte vorm schuift over het spelvlak bij de levelovergang. -->
+    <div id="whoosh" aria-hidden="true"></div>
+
+    <audio id="achtergrondmuziek" loop preload="auto"></audio>
+    <!-- 029 wordt alvast stil gestart bij START. Zo werkt de muziekwissel
+         direct na de puzzel van level 2 ook in Safari op Mac. -->
+    <audio id="achtergrondmuziek-vervolg" loop preload="auto"
+           src="assets/audio/omori-029-extended-v2.m4a"></audio>
+    <button id="muziek-knop" type="button" aria-label="Muziek uitzetten" aria-pressed="true">
+      <img id="muziek-icoon" src="assets/audio/music on.webp" alt="" draggable="false">
+    </button>
+
+    <!-- Hulp voor schermlezers, zonder extra zichtbare tekst in het ontwerp. -->
+    <p id="spel-status" class="alleen-schermlezer" role="status" aria-live="polite"></p>
+  </main>
+  <output id="toetsdebug" hidden aria-label="Toetsenborddiagnose"></output>
+</body>
+</html>
