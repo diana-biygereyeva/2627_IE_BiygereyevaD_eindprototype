@@ -1,0 +1,603 @@
+/* Stap 2 — het oorspronkelijke ontwerp zichtbaar maken. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background-color: #000;
+}
+
+/* Het vaste ontwerpformaat. JavaScript past alleen de schaal aan. */
+#spel {
+  --schaal: 1;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2000px;
+  height: 1125px;
+  overflow: hidden;
+  isolation: isolate;
+  transform-origin: center;
+  transform: translate(-50%, -50%) scale(var(--schaal));
+}
+
+/* Elk onderdeel wordt afzonderlijk bovenop de achtergrond geplaatst. */
+.spel-afbeelding {
+  position: absolute;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+#achtergrond,
+#achtergrond-2,
+#achtergrond-3,
+#achtergrond-4,
+#achtergrond-5 {
+  left: 0;
+  top: 0;
+  width: 2000px;
+  height: 1125px;
+  z-index: 0;
+}
+
+/* De x- en y-posities komen uit 01_layout_start.png. */
+#raster {
+  left: 276px;
+  top: 143px;
+  width: 377px;
+  height: 496px;
+  z-index: 1;
+}
+
+.voorwerp {
+  z-index: 2;
+}
+
+#deksel {
+  left: 309px;
+  top: 723px;
+  width: 223px;
+  height: 223px;
+}
+
+#glas-water {
+  left: 155px;
+  top: 733px;
+  width: 108px;
+  height: 186px;
+}
+
+#keukenhanddoek {
+  left: 250px;
+  top: 581px;
+  width: 212px;
+  height: 105px;
+}
+
+#kroonkurk {
+  left: 577px;
+  top: 711px;
+  width: 112px;
+  height: 120px;
+}
+
+/* Stap 3 — slepen, interactie en tijdelijke feedback. */
+
+#achtergrond,
+#achtergrond-2,
+#achtergrond-3,
+#achtergrond-4,
+#achtergrond-5,
+#raster,
+#raster-2,
+#raster-3,
+#raster-4,
+#raster-5 {
+  pointer-events: none;
+}
+
+.voorwerp {
+  cursor: grab;
+  touch-action: none;
+}
+
+/* Alleen losse voorwerpen zweven, niet de stukken die al in het raster liggen. */
+.voorwerp:not(.geplaatst):not(.wordt-gesleept) {
+  animation: zweven 2.8s ease-in-out infinite;
+}
+
+#glas-water { animation-delay: -0.5s; }
+#deksel { animation-delay: -1s; }
+
+@keyframes zweven {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Een lichte reactie bij hover; de schaduw komt uitsluitend tijdens het slepen. */
+.voorwerp:not(.wordt-gesleept):hover {
+  filter: brightness(1.09);
+  animation-play-state: paused;
+}
+
+.voorwerp.wordt-gesleept {
+  z-index: 4;
+  cursor: grabbing;
+  animation: none;
+  transform: none;
+  filter: drop-shadow(0 11px 9px rgba(0, 0, 0, 0.72));
+}
+
+/* Herhalende uitnodiging: de kroonkurk beweegt tot vlak ONDER het raster.
+   De beginpositie is (577, 711). De bovenkant van het voorwerp komt nooit
+   hoger dan y = 656: het raster eindigt bij y = 639 (minstens 17 px ruimte).
+   Deze animatie beweegt alleen het beeld, nooit de logische puzzelpositie. */
+#kroonkurk:not(.geplaatst):not(.wordt-gesleept) {
+  animation: kroonkurk-demo 5s ease-in-out 1s infinite both;
+}
+
+#kroonkurk:not(.geplaatst):not(.wordt-gesleept):hover {
+  animation-play-state: paused;
+}
+
+@keyframes kroonkurk-demo {
+  0%, 12%, 80%, 100% { transform: translate(0, 0); }
+  40%, 60% { transform: translate(-42px, -52px); }
+  49% { transform: translate(-42px, -55px); }
+}
+
+/* De feedback ligt boven de geplaatste stukken, maar onder het gesleepte stuk. */
+#raster-feedback {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.feedback-vak {
+  position: absolute;
+  background-color: rgba(235, 45, 54, 0.48);
+  box-shadow: inset 0 0 0 3px rgba(255, 68, 68, 0.85);
+}
+
+.feedback-vak.geldig {
+  background-color: rgba(32, 219, 93, 0.40);
+  box-shadow: inset 0 0 0 3px rgba(45, 233, 108, 0.85);
+}
+
+/* Alleen level 5: de rasterafbeelding is zelf felgroen. Een donkerder,
+   minder doorzichtige plaatsingsvorm en een duidelijke celrand maken zichtbaar
+   hoeveel vakjes elk voorwerp beslaat. Alle andere levels behouden hun kleur. */
+#spel[data-level="5"] .feedback-vak.geldig {
+  background-color: rgba(5, 90, 38, 0.78);
+  box-shadow: inset 0 0 0 4px rgba(1, 53, 24, 0.98);
+}
+
+.alleen-schermlezer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Respecteer de voorkeur van een speler die minder beweging nodig heeft. */
+@media (prefers-reduced-motion: reduce) {
+  .voorwerp {
+    animation: none !important;
+  }
+}
+
+
+/* Stap 4 — automatische overgang naar het originele resultaatbeeld. */
+
+#resultaat,
+#resultaat-2,
+#resultaat-3,
+#resultaat-4,
+#resultaat-5 {
+  left: 0;
+  top: 0;
+  width: 2000px;
+  height: 1125px;
+  z-index: 5;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 500ms ease-in-out;
+}
+
+/* Laat de speler na het voltooien niet meer aan de stukken trekken. */
+#spel.puzzel-vergrendeld .voorwerp {
+  pointer-events: none;
+  cursor: default;
+  filter: none;
+  animation: none;
+}
+
+#raster,
+#raster-2,
+#raster-3,
+#raster-4,
+#raster-5,
+.voorwerp {
+  transition: opacity 300ms ease-in-out;
+}
+
+/* Eerst vervagen het raster en de vier stukken. De achtergrond blijft staan. */
+#spel.puzzel-verdwijnt #raster,
+#spel.puzzel-verdwijnt #raster-2,
+#spel.puzzel-verdwijnt #raster-3,
+#spel.puzzel-verdwijnt #raster-4,
+#spel.puzzel-verdwijnt #raster-5,
+#spel.puzzel-verdwijnt .voorwerp {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Pas daarna verschijnt het volledige, originele resultaatbeeld. */
+#spel.toon-resultaat #resultaat,
+#spel.toon-resultaat #resultaat-2,
+#spel.toon-resultaat #resultaat-3,
+#spel.toon-resultaat #resultaat-4,
+#spel.toon-resultaat #resultaat-5 {
+  visibility: visible;
+  opacity: 1;
+}
+
+#spel.toon-resultaat #raster,
+#spel.toon-resultaat #raster-2,
+#spel.toon-resultaat #raster-3,
+#spel.toon-resultaat #raster-4,
+#spel.toon-resultaat #raster-5,
+#spel.toon-resultaat .voorwerp,
+#spel.toon-resultaat #raster-feedback {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #raster,
+  #raster-2,
+  #raster-3,
+  #raster-4,
+  #raster-5,
+  .voorwerp,
+  #resultaat,
+  #resultaat-2,
+  #resultaat-3,
+  #resultaat-4,
+  #resultaat-5 {
+    transition: none;
+  }
+}
+
+
+/* Stap 5 — gesprek met het ei, uitsluitend met de originele PNG's. */
+#uitleg {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+}
+
+#uitleg[hidden],
+.uitleg-scherm[hidden],
+.menu-scherm[hidden],
+#credits-overlay[hidden],
+.credits-pagina[hidden] {
+  display: none !important;
+}
+
+.uitleg-scherm {
+  left: 0;
+  top: 0;
+  width: 2000px;
+  height: 1125px;
+  pointer-events: none;
+}
+
+/* De tekstwolk is op alle vier PNG's op dezelfde plaats.
+   De polygoon volgt de gemeten omtrek van jouw originele tekstwolk. */
+#uitleg-wolkje {
+  position: absolute;
+  left: 364px;
+  top: 778px;
+  width: 689px;
+  height: 293px;
+  z-index: 1;
+  background: transparent;
+  cursor: pointer;
+  clip-path: polygon(
+    550px 0px, 569px 0px, 593px 4px, 617px 12px, 634px 22px,
+    645px 32px, 656px 45px, 665px 62px, 675px 92px, 682px 132px,
+    686px 162px, 688px 212px, 686px 232px, 677px 252px, 663px 267px,
+    645px 277px, 623px 285px, 595px 290px, 499px 290px, 445px 285px,
+    219px 277px, 160px 267px, 134px 252px, 125px 232px, 123px 162px,
+    119px 132px, 113px 112px, 101px 92px, 80px 72px, 62px 62px,
+    25px 52px, 0px 45px, 15px 32px, 29px 22px, 47px 12px, 237px 4px
+  );
+}
+
+/* Het zwarte pijltje zelf ligt op x=939–993, y=1013–1042.
+   De iets ruimere klikzone ligt er precies overheen, zonder zichtbaar element. */
+#uitleg-volgende {
+  position: absolute;
+  left: 930px;
+  top: 1005px;
+  width: 75px;
+  height: 45px;
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+#uitleg-volgende:focus-visible {
+  outline: 2px dashed #333;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+#uitleg-volgende:disabled {
+  pointer-events: none;
+}
+
+/* Start en einde: de eigen 1469 × 826 PNG-compositie blijft intact.
+   Dezelfde proportionele schaal als het transformatievlak. */
+.menu-scherm {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  overflow: hidden;
+  background: #000;
+}
+.menu-vlak {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1469px;
+  height: 826px;
+  transform-origin: center;
+  transform: translate(-50%, -50%) scale(1.3619854722);
+}
+.menu-beeld, .credits-beeld {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.menu-zone, .credits-link {
+  position: absolute;
+  display: block;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  touch-action: manipulation;
+}
+.menu-zone { border-radius: 999px; }
+.menu-zone:focus, .credits-link:focus { outline: none; }
+.menu-zone:focus-visible, .credits-link:focus-visible {
+  outline: 2px dashed #7b6543;
+  outline-offset: 3px;
+}
+.menu-zone:disabled { pointer-events: none; }
+#menu-start { left: 604px; top: 512px; width: 262px; height: 107px; }
+#menu-credits { left: 638px; top: 642px; width: 192px; height: 80px; }
+#menu-retry { left: 933px; top: 556px; width: 266px; height: 107px; }
+#eind-credits { left: 1219px; top: 46px; width: 196px; height: 81px; }
+
+/* Het originele creditsvenster is een transparant gerenderde PDF-pagina.
+   De inhoud is gecentreerd; de zwarte laag maakt uitsluitend de
+   achterliggende start- of eindillustratie 50% donkerder. */
+#credits-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#credits-paneel {
+  position: relative;
+  height: 1050px;
+  width: 1087.912px; /* 1050 × 187.087 / 180.567 */
+}
+.credits-pagina { position: absolute; inset: 0; }
+#credits-sluiten, #credits-volgende { z-index: 2; }
+.credits-link { border-radius: 0; }
+
+/* Zwarte whoosh: eerst van links over het scherm, daarna naar rechts weg. */
+#whoosh {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: #000;
+  pointer-events: none;
+  visibility: hidden;
+  transform: translateX(-100%);
+  transition: transform 320ms cubic-bezier(.68, .01, .25, 1);
+}
+
+#spel.whoosh-bedekken #whoosh {
+  visibility: visible;
+  transform: translateX(0);
+}
+
+#spel.whoosh-openen #whoosh {
+  visibility: visible;
+  transform: translateX(100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #whoosh {
+    transition: none;
+  }
+}
+
+/* Level 2 — oorspronkelijke posities en proporties uit 02_layout_start.png. */
+.spel-afbeelding[hidden] { display: none !important; }
+#raster-2 { left: 192px; top: 108px; width: 623px; height: 624px; z-index: 1; }
+#chauffage { left: 100px; top: 603px; width: 185px; height: 355px; }
+#strijkijzer { left: 330px; top: 780px; width: 122px; height: 229px; animation-delay: -0.5s; }
+#wasmiddel { left: 700px; top: 657px; width: 116px; height: 201px; animation-delay: -1s; }
+#waslabel { left: 476px; top: 836px; width: 207px; height: 111px; }
+
+/* Geen gerichte sleepdemonstratie in level 2: alleen de kroonkurk van level 1
+   toont automatisch hoe je een stuk naar het raster kunt slepen. */
+/* Level 1 behoudt de oorspronkelijke klikzone op de hele wolk.
+   Level 2 gebruikt uitsluitend het gemeten zwarte pijltje op beide PNG's. */
+#spel[data-level="2"] #uitleg-wolkje,
+#spel[data-level="3"] #uitleg-wolkje,
+#spel[data-level="4"] #uitleg-wolkje,
+#spel[data-level="5"] #uitleg-wolkje { pointer-events: none; cursor: default; }
+
+/* Het spel is een stabiel focuspunt, zonder zichtbare rand in het ontwerp. */
+#spel:focus { outline: none; }
+
+/* Level 3: oorspronkelijke posities en afmetingen uit 03_layout_start.png. */
+#raster-3 { left: 192px; top: 232px; width: 622px; height: 500px; z-index: 1; }
+#moersleutel { left: 177px; top: 940px; width: 328px; height: 82px; }
+#emmer { left: 190px; top: 698px; width: 209px; height: 202px; animation-delay: -0.5s; }
+#dweil { left: 657px; top: 684px; width: 123px; height: 340px; animation-delay: -1s; }
+#plakband { left: 455px; top: 788px; width: 211px; height: 112px; }
+/* Geen gerichte sleepdemonstratie in level 3 (plakband blijft op zijn plek).
+   Het algemene, subtiele zweven van losse voorwerpen blijft ongewijzigd. */
+
+/* Origineel transformatievlak (1469 × 826), proportioneel in het spelvlak.
+   1125 / 826 = 1.361985; geen uitrekken van de afzonderlijke onderdelen. */
+#transformatie { position: absolute; inset: 0; z-index: 6; overflow: hidden; }
+#transformatie[hidden], #transformatie-volgende[hidden] { display: none !important; }
+#transformatie-vlak {
+  position: absolute; left: 50%; top: 50%;
+  width: 1469px; height: 826px;
+  transform-origin: center;
+  transform: translate(-50%, -50%) scale(1.3619854722);
+}
+#transformatie-voor, #transformatie-na {
+  left: 0; top: 0; width: 1469px; height: 826px; z-index: 0;
+}
+#transformatie-lijnen {
+  left: 418px; top: 78px; width: 687px; height: 604px; z-index: 1;
+  /* Draaias gemeten ten opzichte van het middelpunt van het ei. */
+  transform-origin: 317.5px 293.5px;
+}
+#transformatie-ei {
+  left: 630px; top: 235px; width: 211px; height: 273px; z-index: 2;
+  transform-origin: center center;
+}
+#transformatie-kuiken {
+  left: 640px; top: 205px; width: 190px; height: 281px; z-index: 2;
+  transform-origin: center center;
+}
+#transformatie .spel-afbeelding { pointer-events: none; }
+#transformatie.ei-beweegt #transformatie-ei {
+  animation: ei-wiebel 3100ms both;
+}
+#transformatie.ei-beweegt #transformatie-lijnen {
+  animation: lijnen-draaien 3100ms both;
+}
+@keyframes ei-wiebel {
+  0%, 100% { transform: rotate(0) scale(1); }
+  9% { transform: rotate(-9deg) scale(1); }
+  17% { transform: rotate(10deg) scale(1.02); }
+  23% { transform: rotate(-6deg) scale(.96); }
+  28% { transform: rotate(0deg) scale(.88,.94); }
+  38% { transform: rotate(4deg) scale(1.14,1.08); }
+  49% { transform: rotate(0deg) scale(1); }
+  56% { transform: rotate(-13deg) scale(.94); }
+  63% { transform: rotate(12deg) scale(1.06); }
+  72% { transform: rotate(-5deg) scale(.84,.9); }
+  82% { transform: rotate(3deg) scale(1.17,1.12); }
+  91% { transform: rotate(-3deg) scale(.99); }
+}
+@keyframes lijnen-draaien {
+  0% { transform: rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  44% { transform: rotate(100deg); }
+  55% { transform: rotate(84deg); }
+  82% { transform: rotate(260deg); }
+  100% { transform: rotate(360deg); opacity: 1; }
+}
+#transformatie.kuiken-pop #transformatie-kuiken { animation: kuiken-pop 480ms both; }
+@keyframes kuiken-pop {
+  0% { transform: scale(.78); opacity: 0; }
+  35% { transform: scale(1.17); opacity: 1; }
+  65% { transform: scale(.96); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+/* De bestaande pijl in de originele achtergrond na: x=785–825, y=606–626. */
+#transformatie-volgende {
+  position: absolute; left: 775px; top: 596px; width: 60px; height: 42px;
+  z-index: 3; padding: 0; border: 0; appearance: none;
+  background: transparent; cursor: pointer;
+}
+#transformatie-volgende:focus-visible { outline: 2px dashed #333; outline-offset: 3px; border-radius: 4px; }
+#transformatie-volgende:disabled { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  #transformatie .spel-afbeelding { animation: none !important; }
+}
+
+/* Alleen zichtbaar met #toetsdebug of ?toetsdebug=1. */
+#toetsdebug[hidden] { display: none !important; }
+#toetsdebug {
+  position: fixed; top: 8px; left: 8px; right: 8px; z-index: 20;
+  background: rgba(0,0,0,.92); color: #fff; padding: 8px;
+  font: 13px/1.45 monospace; white-space: pre-wrap; pointer-events: none;
+}
+
+/* Level 4: gemeten uit de eigen startreferentie. */
+#raster-4 { left: 219px; top: 24px; width: 622px; height: 745px; z-index: 1; }
+#huurcontract { left: 216px; top: 807px; width: 358px; height: 233px; }
+#balpen { left: 99px; top: 537px; width: 76px; height: 332px; }
+#sleutel { left: 122px; top: 150px; width: 193px; height: 339px; }
+#bankkaart-4 { left: 504px; top: 675px; width: 342px; height: 217px; }
+
+/* Level 5: gemeten uit de eigen startreferentie. */
+#raster-5 { left: 218px; top: 74px; width: 501px; height: 745px; z-index: 1; }
+#budgetplanner { left: 624px; top: 628px; width: 223px; height: 231px; }
+#bankkaart-5 { left: 64px; top: 519px; width: 216px; height: 342px; }
+#winkelmand { left: 459px; top: 854px; width: 244px; height: 185px; }
+#spaarpot { left: 276px; top: 869px; width: 128px; height: 128px; }
+
+/* Level 5 heeft een eigen native resolutie van 1469 × 826. */
+#achtergrond-5, #resultaat-5, #uitleg-5-01, #uitleg-5-02, #uitleg-5-03 {
+  height: auto; width: 2000px; top: 50%; transform: translateY(-50%);
+}
+
+/* Eigen muziekiconen, exact op het 2000 × 1125 ontwerpvlak geplaatst. */
+#muziek-knop {
+  position: absolute;
+  right: 43px;
+  bottom: 43px;
+  width: 88px;
+  height: 88px;
+  z-index: 10;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  touch-action: manipulation;
+}
+#muziek-knop:focus { outline: none; }
+#muziek-knop:focus-visible { outline: 2px dashed #7b6543; outline-offset: 3px; }
+#muziek-icoon { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
